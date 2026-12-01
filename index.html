@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nama Perusahaan</title>
+<meta name="description" content="Profil perusahaan, promo, dan kontak.">
+<meta name="theme-color" content="#0d1b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d1b2e; --navy-2:#16294a; --gold:#b8935a; --gold-soft:#e9dcc6;
+  --bg:#eef1f5; --card:#fff; --line:#e3e7ee; --text:#14233a; --muted:#66758a;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.page{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;text-align:center;padding:calc(44px + env(safe-area-inset-top)) 28px 64px}
+.logo{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;border:1px solid var(--gold);padding:6px}
+.logo>div{width:100%;height:100%;border-radius:50%;background:var(--navy-2);display:grid;place-items:center;
+  font-family:var(--serif);font-weight:700;font-size:34px;color:var(--gold-soft);overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:32px;line-height:1.1;letter-spacing:.01em}
+.rule{width:44px;height:1px;background:var(--gold);margin:16px auto}
+.hero p{font-size:14px;color:#b9c4d4;max-width:320px;margin:0 auto}
+
+/* Sections */
+main{margin-top:-34px;position:relative}
+section{padding:0 18px;margin-bottom:30px}
+h2{font-family:var(--serif);font-size:22px;font-weight:700;margin:0 4px 12px;color:var(--navy)}
+.list{background:var(--card);border-radius:18px;box-shadow:0 10px 30px -18px rgba(13,27,46,.35);overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;text-align:left;background:var(--card);transition:background .15s}
+.row+.row{border-top:1px solid var(--line)}
+.row:hover{background:#f8f9fb}
+.ico{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold-soft);display:grid;place-items:center}
+.ico svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.row b{display:block;font-weight:600;font-size:15px}
+.row small{display:block;font-size:12.5px;color:var(--muted)}
+.row .go{margin-left:auto;flex:none;color:var(--gold);width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tag{margin-left:auto;flex:none;font-size:11px;font-weight:600;color:var(--gold);border:1px solid var(--gold-soft);border-radius:99px;padding:2px 9px}
+
+/* Carousel (full-bleed) */
+.gallery{padding:0}
+.gallery h2{padding:0 22px}
+.car{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;max-height:78vh;background:#cdd4df;position:relative;overflow:hidden}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.ph{display:grid;place-items:center;color:var(--muted);font-size:13px}
+.slide .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;color:#fff;font-size:13.5px;
+  background:linear-gradient(transparent,rgba(13,27,46,.72))}
+.count{position:absolute;top:14px;right:14px;background:rgba(13,27,46,.6);color:#fff;font-size:12px;padding:3px 11px;border-radius:99px;pointer-events:none}
+.dots{display:flex;justify-content:center;gap:7px;padding:14px 0 0}
+.dots i{width:6px;height:6px;border-radius:99px;background:#c4ccd8;transition:width .2s,background .2s}
+.dots i.on{width:20px;background:var(--gold)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);
+  display:none;place-items:center;color:var(--navy)}
+.arrow svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.arrow.l{left:12px}.arrow.r{right:12px}
+@media (hover:hover){.arrow{display:grid}}
+
+footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 20px 0}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:30;background:#0a1626;display:none;flex-direction:column}
+.modal.open{display:flex}
+.bar{display:flex;align-items:center;gap:10px;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.bar strong{flex:1;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar span{font-size:12px;color:#b9c4d4}
+.bar a,.bar button{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 13px;font-size:13px;color:#fff}
+.mbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 10px calc(20px + env(safe-area-inset-bottom))}
+.mbody canvas{display:block;width:100%;height:auto;background:#fff;margin:0 auto 10px;border-radius:3px}
+.msg{color:#b9c4d4;text-align:center;padding:48px 16px;font-size:14px}
+.msg a{color:var(--gold-soft);text-decoration:underline}
+.mtrack{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.mtrack::-webkit-scrollbar{display:none}
+.mtrack div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
+.mtrack img{max-width:100%;max-height:100%;object-fit:contain}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="logo"><div id="logo"></div></div>
+    <h1 id="name"></h1>
+    <div class="rule"></div>
+    <p id="tagline"></p>
+  </header>
+
+  <main>
+    <section id="sec-links"><h2>Hubungi kami</h2><div class="list" id="links"></div></section>
+    <section id="sec-promo"><h2>Promo &amp; katalog</h2><div class="list" id="promos"></div></section>
+    <section id="sec-photos" class="gallery">
+      <h2>Galeri</h2>
+      <div class="car">
+        <div class="track" id="track"></div>
+        <button class="arrow l" id="prev" type="button" aria-label="Foto sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="arrow r" id="next" type="button" aria-label="Foto berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="count" id="count"></div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </section>
+    <footer id="footer"></footer>
+  </main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Penampil">
+  <div class="bar">
+    <strong id="m-title"></strong><span id="m-info"></span>
+    <a id="m-open" target="_blank" rel="noopener">Buka</a>
+    <button id="m-close" type="button">Tutup</button>
+  </div>
+  <div id="m-body"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+/* ============ EDIT BAGIAN INI SAJA ============ */
+const CONFIG = {
+  name: "Solusi Training",
+  tagline: "WE BELIEVE SUCCESS IS A NEVER ENDING JOURNEY",
+  logo: "assets/logo-solusi.png",                 // contoh: "assets/logo.png" (kosongkan untuk memakai inisial)
+  initials: "Solusi",
+  links: [                  // icon: globe, chat, mail, pin, instagram, phone, linkedin, link
+    { icon: "globe",     title: "Website",    sub: "www.solusitraining.com",        url: "https://www.solusitraining.com" },
+    { icon: "chat",      title: "WhatsApp",   sub: "Hubungi tim kami",      url: "https://wa.me/6285155059233" },
+    { icon: "mail",      title: "Email",      sub: "marketing@solusi.com",       url: "mailto:marketing@solusi.com" },
+    { icon: "pin",       title: "Lokasi",     sub: "Lihat di Google Maps",  url: "https://maps.app.goo.gl/VLHt4qwTg3sVnyMs9" },
+    { icon: "instagram", title: "Instagram",  sub: "@solusitraining",       url: "https://www.instagram.com/solusitraining/" }
+  ],
+  promos: [                 // taruh file PDF di folder assets/
+    { title: "Promo bulan ini",  sub: "Brosur penawaran terbaru", pdf: "assets/All Training Promo and Sharing Session.pdf" },
+    { title: "Katalog layanan",  sub: "Daftar layanan dan harga", pdf: "assets/Power Apps Catalog Showcase 202407.pdf" }
+  ],
+  photos: [                 // taruh foto di folder assets/ ; caption boleh dikosongkan
+    { src: "assets/[Promo 30 Des 2026] Autodesk Coporate Training.png", caption: "Kantor kami" },
+    { src: "assets/[Promo 30 Des 2026] Empower your Team with Microsoft Training.png", caption: "Tim kami" },
+    { src: "assets/[Promo 30 Des 2026] Power Apps & Automate Mastery.png", caption: "" },
+    { src: "assets/[Free] - Konsultasi & Assessment Training.png", caption: "" }
+  ],
+  footer: "© 2026 Solusi Training"
+};
+/* ============================================== */
+
+const P = d => `<svg viewBox="0 0 24 24">${d}</svg>`;
+const ICONS = {
+  globe: P('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>'),
+  chat: P('<path d="M21 12a8 8 0 01-11.8 7L3 21l2-5.4A8 8 0 1121 12z"/>'),
+  mail: P('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
+  pin: P('<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
+  instagram: P('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/>'),
+  phone: P('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>'),
+  linkedin: P('<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2.5c0-1.5 1-2.5 2.3-2.5s1.7 1 1.7 2.5V16"/>'),
+  link: P('<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>'),
+  file: P('<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>')
+};
+const CHEV = '<svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+const $ = id => document.getElementById(id);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.title = CONFIG.name;
+$("name").textContent = CONFIG.name;
+$("tagline").textContent = CONFIG.tagline;
+$("footer").textContent = CONFIG.footer;
+if (CONFIG.logo) {
+  const i = el("img"); i.src = CONFIG.logo; i.alt = CONFIG.name;
+  i.onerror = () => { $("logo").textContent = CONFIG.initials; };
+  $("logo").appendChild(i);
+} else $("logo").textContent = CONFIG.initials;
+
+/* Links */
+CONFIG.links.forEach(l => {
+  const a = el("a", "row", `<span class="ico">${ICONS[l.icon] || ICONS.link}</span><span><b>${esc(l.title)}</b><small>${esc(l.sub)}</small></span>${CHEV}`);
+  a.href = l.url;
+  if (/^https?:/.test(l.url)) { a.target = "_blank"; a.rel = "noopener"; }
+  $("links").appendChild(a);
+});
+if (!CONFIG.links.length) $("sec-links").remove();
+
+/* Promos */
+CONFIG.promos.forEach(p => {
+  const b = el("button", "row", `<span class="ico">${ICONS.file}</span><span><b>${esc(p.title)}</b><small>${esc(p.sub)}</small></span><span class="tag">PDF</span>`);
+  b.type = "button"; b.onclick = () => openPdf(p);
+  $("promos").appendChild(b);
+});
+if (!CONFIG.promos.length) $("sec-promo").remove();
+
+/* Carousel */
+const N = CONFIG.photos.length;
+if (!N) $("sec-photos").remove();
+else {
+  const track = $("track"), dots = $("dots");
+  CONFIG.photos.forEach((p, i) => {
+    const s = el("div", "slide"); s.tabIndex = 0; s.setAttribute("role", "button"); s.setAttribute("aria-label", "Perbesar foto " + (i + 1));
+    const img = el("img"); img.src = p.src; img.alt = p.caption || "Foto " + (i + 1); img.loading = i ? "lazy" : "eager";
+    img.onerror = () => { s.classList.add("ph"); s.textContent = "Foto " + (i + 1) + " belum tersedia"; };
+    s.appendChild(img);
+    if (p.caption) s.appendChild(el("div", "cap", esc(p.caption)));
+    s.onclick = () => openGallery(i);
+    s.onkeydown = e => { if (e.key === "Enter") openGallery(i); };
+    track.appendChild(s);
+    dots.appendChild(el("i"));
+  });
+  const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+  const sync = () => {
+    const i = Math.min(Math.max(idx(), 0), N - 1);
+    [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
+    $("count").textContent = (i + 1) + " / " + N;
+  };
+  const go = i => track.scrollTo({ left: Math.min(Math.max(i, 0), N - 1) * track.clientWidth, behavior: "smooth" });
+  track.addEventListener("scroll", sync, { passive: true });
+  $("prev").onclick = () => go(idx() - 1);
+  $("next").onclick = () => go(idx() + 1);
+  window.addEventListener("resize", sync);
+  sync();
+}
+
+/* Modal */
+const modal = $("modal"), mBody = $("m-body");
+let token = 0;
+function openModal(title, href, info) {
+  $("m-title").textContent = title; $("m-info").textContent = info || "";
+  const o = $("m-open"); o.href = href || "#"; o.style.display = href ? "" : "none";
+  mBody.innerHTML = ""; mBody.className = "";
+  modal.classList.add("open"); document.body.style.overflow = "hidden";
+  $("m-close").focus();
+}
+function closeModal() { token++; modal.classList.remove("open"); mBody.innerHTML = ""; document.body.style.overflow = ""; }
+$("m-close").onclick = closeModal;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+
+function openGallery(start) {
+  openModal("Galeri", CONFIG.photos[start].src, (start + 1) + " / " + N);
+  const t = el("div", "mtrack");
+  CONFIG.photos.forEach((p, i) => {
+    const d = el("div"), im = el("img"); im.src = p.src; im.alt = p.caption || "Foto " + (i + 1);
+    d.appendChild(im); t.appendChild(d);
+  });
+  mBody.style.cssText = "flex:1;display:flex;min-height:0";
+  mBody.appendChild(t);
+  t.scrollLeft = start * t.clientWidth;
+  t.addEventListener("scroll", () => {
+    const i = Math.min(Math.max(Math.round(t.scrollLeft / t.clientWidth), 0), N - 1);
+    $("m-info").textContent = (i + 1) + " / " + N;
+    $("m-open").href = CONFIG.photos[i].src;
+  }, { passive: true });
+}
+
+async function openPdf(p) {
+  openModal(p.title, p.pdf);
+  mBody.className = "mbody"; mBody.style.cssText = "";
+  const my = ++token;
+  const fallback = () => { mBody.innerHTML = `<div class="msg">PDF tidak dapat ditampilkan di sini.<br><a href="${esc(p.pdf)}" target="_blank" rel="noopener">Buka PDF di tab baru</a></div>`; };
+  if (!window.pdfjsLib) return fallback();
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  mBody.innerHTML = `<div class="msg">Memuat dokumen…</div>`;
+  try {
+    const pdf = await pdfjsLib.getDocument(p.pdf).promise;
+    if (my !== token) return;
+    mBody.innerHTML = "";
+    $("m-info").textContent = pdf.numPages + " halaman";
+    const width = Math.min(mBody.clientWidth - 20, 900);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const page = await pdf.getPage(n);
+      if (my !== token) return;
+      const base = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: (width / base.width) * dpr });
+      const c = el("canvas"); c.width = vp.width; c.height = vp.height;
+      mBody.appendChild(c);
+      await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    }
+  } catch (e) { if (my === token) fallback(); }
+}
+</script>
+</body>
+</html>
